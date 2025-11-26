@@ -1,0 +1,178 @@
+[gd_scene load_steps=26 format=3 uid="uid://br0x0ydiwv6yr"]
+
+[ext_resource type="PackedScene" uid="uid://b03u54i0xif5b" path="res://objects/Ghost.tscn" id="1_4y8n3"]
+[ext_resource type="Script" uid="uid://bp67e5kr4xikv" path="res://objects/Goal.gd" id="1_idvha"]
+[ext_resource type="Texture2D" uid="uid://d0xfigbpb3qls" path="res://assets/Gravestone.png" id="2_ilurg"]
+[ext_resource type="Texture2D" uid="uid://bu55a3ncke31a" path="res://assets/Grass.png" id="3_ilurg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idvha"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y8n3"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gdij"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52tgs"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emgqy"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5idh"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xynlg"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sramw"]
+atlas = ExtResource("2_ilurg")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8levh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idvha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y8n3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gdij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52tgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emgqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5idh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xynlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sramw")
+}],
+"loop": false,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ilurg"]
+radius = 14.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8levh"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_so2bc"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouq6i"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2bwf"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i540"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0bkf"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_camgx"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht3fp"]
+atlas = ExtResource("3_ilurg")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a81m7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8levh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_so2bc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouq6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2bwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i540")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0bkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_camgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht3fp")
+}],
+"loop": false,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_idvha"]
+radius = 13.038404
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4y8n3"]
+radius = 7.0
+
+[node name="Grave" type="StaticBody2D"]
+y_sort_enabled = true
+
+[node name="Ghost" parent="." groups=["Ghost"] instance=ExtResource("1_4y8n3")]
+y_sort_enabled = true
+position = Vector2(0, -22)
+
+[node name="Gravestone" type="Area2D" parent="." node_paths=PackedStringArray("ghost") groups=["Gravestone"]]
+position = Vector2(0, -7)
+script = ExtResource("1_idvha")
+ghost = NodePath("../Ghost")
+metadata/_custom_type_script = "uid://bvl372gfi1h4r"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Gravestone"]
+sprite_frames = SubResource("SpriteFrames_8levh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gravestone"]
+shape = SubResource("CircleShape2D_ilurg")
+
+[node name="Grass" type="Area2D" parent="." node_paths=PackedStringArray("ghost") groups=["Grass"]]
+position = Vector2(0, 7)
+script = ExtResource("1_idvha")
+ghost = NodePath("../Ghost")
+metadata/_custom_type_script = "uid://bvl372gfi1h4r"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Grass"]
+sprite_frames = SubResource("SpriteFrames_a81m7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Grass"]
+shape = SubResource("CircleShape2D_idvha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_4y8n3")

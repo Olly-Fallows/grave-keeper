@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://c1o4253kg3ylk"]
+
+[ext_resource type="Script" uid="uid://bvl372gfi1h4r" path="res://scripts/Interactable.gd" id="1_4in7r"]
+[ext_resource type="Texture2D" uid="uid://bvm01r5xxog87" path="res://assets/WateringCan.png" id="2_2gtvt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2gtvt"]
+radius = 16.0
+
+[node name="WateringCan" type="Area2D"]
+script = ExtResource("1_4in7r")
+can_pickup = true
+metadata/_custom_type_script = "uid://bvl372gfi1h4r"
+
+[node name="WateringCan" type="Sprite2D" parent="."]
+texture = ExtResource("2_2gtvt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_2gtvt")

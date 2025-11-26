@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://48is26cyjk5a"]
+
+[ext_resource type="Script" uid="uid://ku5u2debiig0" path="res://effects/action_done.gd" id="1_d0ova"]
+[ext_resource type="AudioStream" uid="uid://dj7xjsdyk2t0e" path="res://assets/done.wav" id="1_stfvg"]
+
+[node name="ActionDone" type="AudioStreamPlayer"]
+stream = ExtResource("1_stfvg")
+autoplay = true
+bus = &"SFX"
+script = ExtResource("1_d0ova")

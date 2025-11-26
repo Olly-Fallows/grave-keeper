@@ -1,0 +1,152 @@
+[gd_scene load_steps=16 format=4 uid="uid://deuyjifl1ji67"]
+
+[ext_resource type="Texture2D" uid="uid://dbam3et7ond78" path="res://assets/ui/Tutorial_Button.png" id="1_4qs3e"]
+[ext_resource type="Script" uid="uid://dn7ki5adv8m2v" path="res://ui/SceneButton.gd" id="2_lul3n"]
+[ext_resource type="Texture2D" uid="uid://cpskjoe7xortg" path="res://assets/ui/Focused.png" id="2_uout6"]
+[ext_resource type="Texture2D" uid="uid://d3q6veb0p7wpd" path="res://assets/ui/Skip_Button.png" id="3_ri1qg"]
+[ext_resource type="PackedScene" uid="uid://dayhyawkwsx2w" path="res://objects/Fense.tscn" id="5_qk1fu"]
+[ext_resource type="PackedScene" uid="uid://bbkwdkluh7i6b" path="res://objects/Tree.tscn" id="6_uout6"]
+[ext_resource type="PackedScene" uid="uid://br0x0ydiwv6yr" path="res://objects/Grave.tscn" id="7_nhaq0"]
+[ext_resource type="Texture2D" uid="uid://cieju0yde6q0d" path="res://assets/ui/Exit_Button.png" id="8_nhaq0"]
+[ext_resource type="Texture2D" uid="uid://bxndduufmkwhi" path="res://assets/Title.png" id="9_nhaq0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4jwr"]
+atlas = ExtResource("1_4qs3e")
+region = Rect2(0, 0, 72, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk1fu"]
+atlas = ExtResource("1_4qs3e")
+region = Rect2(72, 0, 72, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhaq0"]
+atlas = ExtResource("3_ri1qg")
+region = Rect2(0, 0, 72, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjk1o"]
+atlas = ExtResource("3_ri1qg")
+region = Rect2(72, 0, 72, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm3q8"]
+atlas = ExtResource("8_nhaq0")
+region = Rect2(0, 0, 72, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcsms"]
+atlas = ExtResource("8_nhaq0")
+region = Rect2(72, 0, 72, 0)
+
+[node name="TutorialSelect" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("Tutorial")
+focus_neighbor_top = NodePath("Tutorial")
+focus_neighbor_right = NodePath("Tutorial")
+focus_neighbor_bottom = NodePath("Tutorial")
+focus_next = NodePath("Tutorial")
+focus_previous = NodePath("Tutorial")
+
+[node name="Tutorial" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 128.0
+offset_right = 96.0
+offset_bottom = 160.0
+focus_neighbor_bottom = NodePath("../Skip")
+texture_normal = SubResource("AtlasTexture_q4jwr")
+texture_pressed = SubResource("AtlasTexture_qk1fu")
+texture_focused = ExtResource("2_uout6")
+script = ExtResource("2_lul3n")
+scene = "res://levels/tutorial.tscn"
+
+[node name="Skip" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 176.0
+offset_right = 96.0
+offset_bottom = 208.0
+focus_neighbor_top = NodePath("../Tutorial")
+focus_neighbor_bottom = NodePath("../Exit")
+texture_normal = SubResource("AtlasTexture_nhaq0")
+texture_pressed = SubResource("AtlasTexture_tjk1o")
+texture_focused = ExtResource("2_uout6")
+script = ExtResource("2_lul3n")
+scene = "res://levels/1.tscn"
+
+[node name="Exit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 224.0
+offset_right = 96.0
+offset_bottom = 256.0
+focus_neighbor_top = NodePath("../Skip")
+texture_normal = SubResource("AtlasTexture_vm3q8")
+texture_pressed = SubResource("AtlasTexture_kcsms")
+texture_focused = ExtResource("2_uout6")
+script = ExtResource("2_lul3n")
+scene = "res://ui/MainMenu.tscn"
+
+[node name="Fense" parent="." instance=ExtResource("5_qk1fu")]
+tile_map_data = PackedByteArray("AAAfAAAAAAABAAAAAAAeAAAAAAABAAEAAAAdAAAAAAABAAEAAAAcAAAAAAABAAEAAAAbAAAAAAABAAEAAAAaAAAAAAABAAEAAAAZAAAAAAABAAEAAAAYAAAAAAABAAEAAAAXAAAAAAABAAEAAAAWAAAAAAABAAEAAAAVAAAAAAABAAEAAAAUAAAAAAABAAEAAAATAAAAAAABAAEAAAASAAAAAAABAAEAAAARAAAAAAABAAEAAAAQAAAAAAABAAEAAAAPAAAAAAABAAEAAAAOAAAAAAABAAEAAAANAAAAAAABAAEAAAAMAAAAAAABAAEAAAALAAAAAAABAAEAAAAKAAAAAAABAAEAAAAJAAAAAAAAAAAAAAAfABEAAAACAAAAAAAfABAAAAAAAAEAAAAfAA8AAAAAAAEAAAAfAA4AAAAAAAEAAAAfAA0AAAAAAAEAAAAfAAwAAAAAAAEAAAAfAAsAAAAAAAEAAAAfAAoAAAAAAAEAAAAfAAkAAAAAAAEAAAAfAAgAAAAAAAEAAAAfAAcAAAAAAAEAAAAfAAYAAAAAAAEAAAAfAAUAAAAAAAEAAAAfAAQAAAAAAAEAAAAfAAMAAAAAAAEAAAAfAAIAAAAAAAEAAAAfAAEAAAAAAAEAAAAJABEAAAACAAEAAAAKABEAAAABAAEAAAALABEAAAABAAEAAAAMABEAAAABAAEAAAANABEAAAABAAEAAAAOABEAAAABAAEAAAAPABEAAAABAAEAAAAQABEAAAABAAEAAAARABEAAAABAAEAAAASABEAAAABAAEAAAATABEAAAABAAEAAAAUABEAAAABAAEAAAAVABEAAAABAAEAAAAWABEAAAABAAEAAAAXABEAAAABAAEAAAAYABEAAAABAAEAAAAZABEAAAABAAEAAAAaABEAAAABAAEAAAAbABEAAAABAAEAAAAcABEAAAABAAEAAAAdABEAAAABAAEAAAAeABEAAAABAAEAAAAJABAAAAAAAAEAAAAJAA8AAAAAAAEAAAAJAA4AAAAAAAEAAAAJAA0AAAAAAAEAAAAJAAwAAAAAAAEAAAAJAAsAAAAAAAEAAAAJAAoAAAAAAAEAAAAJAAkAAAAAAAEAAAAJAAgAAAAAAAEAAAAJAAcAAAAAAAEAAAAJAAYAAAAAAAEAAAAJAAUAAAAAAAEAAAAJAAQAAAAAAAEAAAAJAAMAAAAAAAEAAAAJAAIAAAAAAAEAAAAJAAEAAAAAAAEAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAgAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAgAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAAPAAgAAQAAAAAAAAAPAAkAAQAAAAAAAAAQAAgAAQAAAAAAAAAQAAkAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAASAAgAAQAAAAAAAAASAAkAAQAAAAAAAAATAAgAAQAAAAAAAAATAAkAAQAAAAAAAAAUAAgAAQAAAAAAAAAUAAkAAQAAAAAAAAAVAAgAAQAAAAAAAAAVAAkAAQAAAAAAAAAUAAEAAQAAAAAAAAAUAAIAAQAAAAAAAAAUAAMAAQAAAAAAAAAUAAQAAQAAAAAAAAAUAAUAAQAAAAAAAAAUAAYAAQAAAAAAAAAUAAcAAQAAAAAAAAAUAAoAAQAAAAAAAAAUAAsAAQAAAAAAAAAUAAwAAQAAAAAAAAAUAA0AAQAAAAAAAAAUAA4AAQAAAAAAAAAUAA8AAQAAAAAAAAAUABAAAQAAAAAAAAAVAAEAAQAAAAAAAAAVAAIAAQAAAAAAAAAVAAMAAQAAAAAAAAAVAAQAAQAAAAAAAAAVAAUAAQAAAAAAAAAVAAYAAQAAAAAAAAAVAAcAAQAAAAAAAAAVAAoAAQAAAAAAAAAVAAsAAQAAAAAAAAAVAAwAAQAAAAAAAAAVAA0AAQAAAAAAAAAVAA4AAQAAAAAAAAAVAA8AAQAAAAAAAAAVABAAAQAAAAAAAAAeAAEAAQAAAAAAAAAeAAIAAQAAAAAAAAAeAAMAAQAAAAAAAAAeAAQAAQAAAAAAAAAeAAUAAQAAAAAAAAAeAAYAAQAAAAAAAAAeAAcAAQAAAAAAAAAeAAgAAQAAAAAAAAAeAAkAAQAAAAAAAAAeAAoAAQAAAAAAAAAeAAsAAQAAAAAAAAAeAAwAAQAAAAAAAAAeAA0AAQAAAAAAAAAeAA4AAQAAAAAAAAAeAA8AAQAAAAAAAAAeABAAAQAAAAAAAAAWABAAAQAAAAAAAAAXABAAAQAAAAAAAAAYABAAAQAAAAAAAAAZABAAAQAAAAAAAAAaABAAAQAAAAAAAAAbABAAAQAAAAAAAAAcABAAAQAAAAAAAAAdABAAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAZAAEAAQAAAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQAAAAAAAAAcAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAA=")
+
+[node name="Tree" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(384, 128)
+
+[node name="Tree2" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(384, 56)
+
+[node name="Tree3" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(424, 120)
+
+[node name="Tree4" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(400.00003, 152.00002)
+rotation = 0.41446978
+
+[node name="Tree5" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(416, 64)
+rotation = 1.5707964
+
+[node name="Tree6" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(400, 96.000015)
+rotation = 0.7853982
+
+[node name="Tree7" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(384.00003, 184.00003)
+rotation = 0.7853982
+
+[node name="Tree8" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(432, 160)
+rotation = 1.3089969
+
+[node name="Tree9" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(408, 224)
+rotation = 1.3089969
+
+[node name="Tree10" parent="Fense" instance=ExtResource("6_uout6")]
+position = Vector2(424, 208.00003)
+rotation = 1.3089969
+
+[node name="Grave" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(192, 72)
+
+[node name="Grave2" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(272, 72)
+
+[node name="Grave3" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(192, 216)
+
+[node name="Grave4" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(272, 216)
+
+[node name="Grave6" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(464, 216)
+
+[node name="Grave8" parent="Fense" instance=ExtResource("7_nhaq0")]
+position = Vector2(464, 72)
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(64, 64)
+texture = ExtResource("9_nhaq0")

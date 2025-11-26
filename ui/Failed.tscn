@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://b2ri6uivfwa30"]
+
+[ext_resource type="Texture2D" uid="uid://kk80c2fuy4nh" path="res://assets/ui/Failed.png" id="1_4cdpt"]
+[ext_resource type="Texture2D" uid="uid://cieju0yde6q0d" path="res://assets/ui/Exit_Button.png" id="2_4cdpt"]
+[ext_resource type="Texture2D" uid="uid://cpskjoe7xortg" path="res://assets/ui/Focused.png" id="3_oaecq"]
+[ext_resource type="Script" uid="uid://dn7ki5adv8m2v" path="res://ui/SceneButton.gd" id="4_vns0t"]
+[ext_resource type="Texture2D" uid="uid://y2duka5wtp0p" path="res://assets/ui/Restart_Button.png" id="5_4cdpt"]
+[ext_resource type="Script" uid="uid://bn1gjdhve2cho" path="res://ui/restart.gd" id="6_oaecq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yja12"]
+atlas = ExtResource("2_4cdpt")
+region = Rect2(0, 0, 72, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7x8d"]
+atlas = ExtResource("2_4cdpt")
+region = Rect2(72, 0, 72, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ctqr1"]
+atlas = ExtResource("5_4cdpt")
+region = Rect2(0, 0, 72, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxjx3"]
+atlas = ExtResource("5_4cdpt")
+region = Rect2(72, 0, 72, 0)
+
+[node name="Failed" type="Control"]
+process_mode = 3
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("Restart")
+focus_neighbor_top = NodePath("Restart")
+focus_neighbor_right = NodePath("Restart")
+focus_neighbor_bottom = NodePath("Restart")
+focus_next = NodePath("Restart")
+focus_previous = NodePath("Restart")
+focus_mode = 2
+
+[node name="Cleared" type="Sprite2D" parent="."]
+position = Vector2(256, 112)
+texture = ExtResource("1_4cdpt")
+
+[node name="Exit" type="TextureButton" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 312.0
+offset_top = 192.0
+offset_right = 384.0
+offset_bottom = 224.0
+focus_neighbor_left = NodePath("../Restart")
+texture_normal = SubResource("AtlasTexture_yja12")
+texture_pressed = SubResource("AtlasTexture_b7x8d")
+texture_focused = ExtResource("3_oaecq")
+script = ExtResource("4_vns0t")
+scene = "res://ui/MainMenu.tscn"
+
+[node name="Restart" type="TextureButton" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 128.0
+offset_top = 192.0
+offset_right = 200.0
+offset_bottom = 224.0
+focus_neighbor_right = NodePath("../Exit")
+texture_normal = SubResource("AtlasTexture_ctqr1")
+texture_pressed = SubResource("AtlasTexture_wxjx3")
+texture_focused = ExtResource("3_oaecq")
+script = ExtResource("6_oaecq")

@@ -1,0 +1,90 @@
+[gd_scene load_steps=13 format=3 uid="uid://c1gy3st72rpgr"]
+
+[ext_resource type="Script" uid="uid://beaduyawba3l1" path="res://entities/keeper.gd" id="1_bs0wk"]
+[ext_resource type="Texture2D" uid="uid://cf5e7nxvjbnvb" path="res://assets/Keeper.png" id="1_htncy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bs0wk"]
+atlas = ExtResource("1_htncy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ki8x7"]
+atlas = ExtResource("1_htncy")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hyna"]
+atlas = ExtResource("1_htncy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvt5u"]
+atlas = ExtResource("1_htncy")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtnji"]
+atlas = ExtResource("1_htncy")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fewbq"]
+atlas = ExtResource("1_htncy")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eca3g"]
+atlas = ExtResource("1_htncy")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0avn4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bs0wk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ki8x7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hyna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvt5u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtnji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fewbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eca3g")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bs0wk"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ki8x7"]
+radius = 13.0
+
+[node name="Keeper" type="CharacterBody2D"]
+y_sort_enabled = true
+script = ExtResource("1_bs0wk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0avn4")
+animation = &"run"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_bs0wk")
+
+[node name="InteractCheck" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractCheck"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_ki8x7")

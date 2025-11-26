@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnr2r62ctko5l"]
+
+[ext_resource type="AudioStream" uid="uid://h3s7l24qcj74" path="res://assets/button.wav" id="1_rtmyl"]
+
+[node name="ButtonClick" type="AudioStreamPlayer"]
+stream = ExtResource("1_rtmyl")
+bus = &"SFX"

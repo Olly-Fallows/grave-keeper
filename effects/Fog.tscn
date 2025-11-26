@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://poyeapmq1f76"]
+
+[ext_resource type="Script" uid="uid://bnkjdw7f63dh7" path="res://effects/fog.gd" id="1_bbey6"]
+
+[node name="Fog" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_bbey6")

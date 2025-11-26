@@ -1,0 +1,135 @@
+[gd_scene load_steps=9 format=4 uid="uid://blhwsr3k3gkvq"]
+
+[ext_resource type="Script" uid="uid://b3t0a8n08ajq7" path="res://levels/level.gd" id="1_0fvvq"]
+[ext_resource type="PackedScene" uid="uid://c1gy3st72rpgr" path="res://entities/Keeper.tscn" id="1_khcq3"]
+[ext_resource type="PackedScene" uid="uid://dayhyawkwsx2w" path="res://objects/Fense.tscn" id="2_aaho8"]
+[ext_resource type="PackedScene" uid="uid://br0x0ydiwv6yr" path="res://objects/Grave.tscn" id="2_jehdt"]
+[ext_resource type="PackedScene" uid="uid://c42kl6fv4agpc" path="res://objects/Broom.tscn" id="3_rbh7r"]
+[ext_resource type="PackedScene" uid="uid://c1o4253kg3ylk" path="res://objects/WateringCan.tscn" id="4_0fvvq"]
+[ext_resource type="PackedScene" uid="uid://b8e1kg1jnfspl" path="res://effects/DialogBox.tscn" id="6_aaho8"]
+[ext_resource type="PackedScene" uid="uid://poyeapmq1f76" path="res://effects/Fog.tscn" id="7_gdrka"]
+
+[node name="Tutorial" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_0fvvq")
+next_level = "res://levels/1.tscn"
+
+[node name="Fense" parent="." instance=ExtResource("2_aaho8")]
+tile_map_data = PackedByteArray("AAAfAAAAAAABAAAAAAAeAAAAAAABAAEAAAAdAAAAAAABAAEAAAAcAAAAAAABAAEAAAAbAAAAAAABAAEAAAAaAAAAAAABAAEAAAAZAAAAAAABAAEAAAAYAAAAAAABAAEAAAAXAAAAAAABAAEAAAAWAAAAAAABAAEAAAAVAAAAAAABAAEAAAAUAAAAAAABAAEAAAATAAAAAAABAAEAAAASAAAAAAABAAEAAAARAAAAAAABAAEAAAAQAAAAAAABAAEAAAAPAAAAAAABAAEAAAAOAAAAAAABAAEAAAANAAAAAAABAAEAAAAMAAAAAAABAAEAAAALAAAAAAABAAEAAAAKAAAAAAABAAEAAAAJAAAAAAABAAEAAAAIAAAAAAABAAEAAAAHAAAAAAABAAEAAAAGAAAAAAABAAEAAAAFAAAAAAABAAEAAAAEAAAAAAABAAEAAAADAAAAAAABAAEAAAACAAAAAAABAAEAAAABAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAfABEAAAACAAAAAAAfABAAAAAAAAEAAAAfAA8AAAAAAAEAAAAfAA4AAAAAAAEAAAAfAA0AAAAAAAEAAAAfAAwAAAAAAAEAAAAfAAsAAAAAAAEAAAAfAAoAAAAAAAEAAAAfAAkAAAAAAAEAAAAfAAgAAAAAAAEAAAAfAAcAAAAAAAEAAAAfAAYAAAAAAAEAAAAfAAUAAAAAAAEAAAAfAAQAAAAAAAEAAAAfAAMAAAAAAAEAAAAfAAIAAAAAAAEAAAAfAAEAAAAAAAEAAAAAABEAAAACAAEAAAABABEAAAABAAEAAAACABEAAAABAAEAAAADABEAAAABAAEAAAAEABEAAAABAAEAAAAFABEAAAABAAEAAAAGABEAAAABAAEAAAAHABEAAAABAAEAAAAIABEAAAABAAEAAAAJABEAAAABAAEAAAAKABEAAAABAAEAAAALABEAAAABAAEAAAAMABEAAAABAAEAAAANABEAAAABAAEAAAAOABEAAAABAAEAAAAPABEAAAABAAEAAAAQABEAAAABAAEAAAARABEAAAABAAEAAAASABEAAAABAAEAAAATABEAAAABAAEAAAAUABEAAAABAAEAAAAVABEAAAABAAEAAAAWABEAAAABAAEAAAAXABEAAAABAAEAAAAYABEAAAABAAEAAAAZABEAAAABAAEAAAAaABEAAAABAAEAAAAbABEAAAABAAEAAAAcABEAAAABAAEAAAAdABEAAAABAAEAAAAeABEAAAABAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA8AAAAAAAEAAAAAABAAAAAAAAEAAAAJAAsAAQAAAAAAAAAJAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAQAAwAAQAAAAAAAAARAAwAAQAAAAAAAAASAAwAAQAAAAAAAAATAAwAAQAAAAAAAAAUAAwAAQAAAAAAAAAVAAwAAQAAAAAAAAAWAAwAAQAAAAAAAAAWAAsAAQAAAAAAAAAVAAsAAQAAAAAAAAAUAAsAAQAAAAAAAAATAAsAAQAAAAAAAAASAAsAAQAAAAAAAAARAAsAAQAAAAAAAAAQAAsAAQAAAAAAAAAPAAsAAQAAAAAAAAAOAAsAAQAAAAAAAAANAAsAAQAAAAAAAAAMAAsAAQAAAAAAAAALAAsAAQAAAAAAAAAKAAsAAQAAAAAAAAAIAAsAAQAAAAAAAAAHAAsAAQAAAAAAAAAGAAsAAQAAAAAAAAAGAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAA=")
+
+[node name="Keeper" parent="Fense" instance=ExtResource("1_khcq3")]
+position = Vector2(128, 192)
+
+[node name="Broom" parent="Fense" instance=ExtResource("3_rbh7r")]
+position = Vector2(256, 192)
+
+[node name="WateringCan" parent="Fense" instance=ExtResource("4_0fvvq")]
+position = Vector2(256, 248)
+
+[node name="Grave" parent="Fense" instance=ExtResource("2_jehdt")]
+position = Vector2(384, 192)
+
+[node name="Fog" parent="Fense" instance=ExtResource("7_gdrka")]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="1" parent="Control" instance=ExtResource("6_aaho8")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 80.0
+offset_top = 24.0
+offset_right = 432.0
+offset_bottom = 73.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "Welcom new GraveKeeper.
+Please [W] [A] [S] [D] to move around."
+
+[node name="2" parent="Control" instance=ExtResource("6_aaho8")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 72.0
+offset_top = 24.0
+offset_right = 433.0
+offset_bottom = 73.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "Your job here is to keep the Ghosts happy. You
+can see how happy they are with the masks"
+
+[node name="3" parent="Control" instance=ExtResource("6_aaho8")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 80.0
+offset_top = 24.0
+offset_right = 420.0
+offset_bottom = 73.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "To keep them happy you need to clean their
+gaves. Use [SPACE] to pickup the broom"
+
+[node name="4" parent="Control" instance=ExtResource("6_aaho8")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 72.0
+offset_top = 24.0
+offset_right = 442.0
+offset_bottom = 73.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "The grave has started to get dirty, press [SPACE]
+on it with the broom to clean it."
+
+[node name="5" parent="Control" instance=ExtResource("6_aaho8")]
+visible = false
+layout_mode = 1
+offset_left = 72.0
+offset_top = 24.0
+offset_right = 437.0
+offset_bottom = 73.0
+text = "Now the grass is dying, Use the watering can to
+save it."
+
+[node name="6" parent="Control" instance=ExtResource("6_aaho8")]
+visible = false
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 80.0
+offset_top = 24.0
+offset_right = 436.0
+offset_bottom = 73.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "Good Job, your ready to do your first job.
+Just remember if a Ghost gets too sad you fail."
+
+[connection signal="completed" from="Fense/Grave/Gravestone" to="Fense/Grave/Grass" method="start"]
+[connection signal="completed" from="Fense/Grave/Gravestone" to="Control/5" method="make_visible"]
+[connection signal="completed" from="Fense/Grave/Grass" to="Control/6" method="make_visible"]
+[connection signal="next" from="Control/1" to="Control/2" method="make_visible"]
+[connection signal="next" from="Control/2" to="Control/3" method="make_visible"]
+[connection signal="next" from="Control/3" to="Control/4" method="make_visible"]
+[connection signal="next" from="Control/4" to="Fense/Grave/Gravestone" method="start"]
+[connection signal="next" from="Control/6" to="." method="change_level"]
+
+[editable path="Fense/Grave"]

@@ -1,0 +1,144 @@
+[gd_scene load_steps=9 format=4 uid="uid://cjl7dh048bqop"]
+
+[ext_resource type="Script" uid="uid://b3t0a8n08ajq7" path="res://levels/level.gd" id="1_2aftt"]
+[ext_resource type="PackedScene" uid="uid://dayhyawkwsx2w" path="res://objects/Fense.tscn" id="2_725xe"]
+[ext_resource type="PackedScene" uid="uid://c1gy3st72rpgr" path="res://entities/Keeper.tscn" id="3_344tg"]
+[ext_resource type="PackedScene" uid="uid://c42kl6fv4agpc" path="res://objects/Broom.tscn" id="4_1diu1"]
+[ext_resource type="PackedScene" uid="uid://c1o4253kg3ylk" path="res://objects/WateringCan.tscn" id="5_j0jco"]
+[ext_resource type="PackedScene" uid="uid://br0x0ydiwv6yr" path="res://objects/Grave.tscn" id="6_gprjd"]
+[ext_resource type="PackedScene" uid="uid://bbkwdkluh7i6b" path="res://objects/Tree.tscn" id="7_2aftt"]
+[ext_resource type="PackedScene" uid="uid://poyeapmq1f76" path="res://effects/Fog.tscn" id="7_iml60"]
+
+[node name="Tutorial" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_2aftt")
+next_level = "res://levels/3.tscn"
+
+[node name="Fense" parent="." instance=ExtResource("2_725xe")]
+tile_map_data = PackedByteArray("AAAfAAAAAAABAAAAAAAeAAAAAAABAAEAAAAdAAAAAAABAAEAAAAcAAAAAAABAAEAAAAbAAAAAAABAAEAAAAaAAAAAAABAAEAAAAZAAAAAAABAAEAAAAYAAAAAAABAAEAAAAXAAAAAAABAAEAAAAWAAAAAAABAAEAAAAVAAAAAAABAAEAAAAUAAAAAAABAAEAAAATAAAAAAABAAEAAAASAAAAAAABAAEAAAARAAAAAAABAAEAAAAQAAAAAAABAAEAAAAPAAAAAAABAAEAAAAOAAAAAAABAAEAAAANAAAAAAABAAEAAAAMAAAAAAABAAEAAAALAAAAAAABAAEAAAAKAAAAAAABAAEAAAAJAAAAAAABAAEAAAAIAAAAAAABAAEAAAAHAAAAAAABAAEAAAAGAAAAAAABAAEAAAAFAAAAAAABAAEAAAAEAAAAAAABAAEAAAADAAAAAAABAAEAAAACAAAAAAABAAEAAAABAAAAAAABAAEAAAAAAAAAAAAAAAAAAAAfABEAAAACAAAAAAAfABAAAAAAAAEAAAAfAA8AAAAAAAEAAAAfAA4AAAAAAAEAAAAfAA0AAAAAAAEAAAAfAAwAAAAAAAEAAAAfAAsAAAAAAAEAAAAfAAoAAAAAAAEAAAAfAAkAAAAAAAEAAAAfAAgAAAAAAAEAAAAfAAcAAAAAAAEAAAAfAAYAAAAAAAEAAAAfAAUAAAAAAAEAAAAfAAQAAAAAAAEAAAAfAAMAAAAAAAEAAAAfAAIAAAAAAAEAAAAfAAEAAAAAAAEAAAAAABEAAAACAAEAAAABABEAAAABAAEAAAACABEAAAABAAEAAAADABEAAAABAAEAAAAEABEAAAABAAEAAAAFABEAAAABAAEAAAAGABEAAAABAAEAAAAHABEAAAABAAEAAAAIABEAAAABAAEAAAAJABEAAAABAAEAAAAKABEAAAABAAEAAAALABEAAAABAAEAAAAMABEAAAABAAEAAAANABEAAAABAAEAAAAOABEAAAABAAEAAAAPABEAAAABAAEAAAAQABEAAAABAAEAAAARABEAAAABAAEAAAASABEAAAABAAEAAAATABEAAAABAAEAAAAUABEAAAABAAEAAAAVABEAAAABAAEAAAAWABEAAAABAAEAAAAXABEAAAABAAEAAAAYABEAAAABAAEAAAAZABEAAAABAAEAAAAaABEAAAABAAEAAAAbABEAAAABAAEAAAAcABEAAAABAAEAAAAdABEAAAABAAEAAAAeABEAAAABAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA8AAAAAAAEAAAAAABAAAAAAAAEAAAAFAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAQAAwAAQAAAAAAAAARAAwAAQAAAAAAAAASAAwAAQAAAAAAAAATAAwAAQAAAAAAAAAUAAwAAQAAAAAAAAAVAAwAAQAAAAAAAAAWAAwAAQAAAAAAAAAXAAwAAQAAAAAAAAAYAAwAAQAAAAAAAAAZAAwAAQAAAAAAAAAaAAwAAQAAAAAAAAAaAAQAAQAAAAAAAAAaAAUAAQAAAAAAAAAaAAYAAQAAAAAAAAAaAAcAAQAAAAAAAAAaAAgAAQAAAAAAAAAaAAkAAQAAAAAAAAAaAAoAAQAAAAAAAAAaAAsAAQAAAAAAAAAFAAQAAQAAAAAAAAAGAAQAAQAAAAAAAAAZAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAFAAcAAQAAAAAAAAAFAAgAAQAAAAAAAAAFAAkAAQAAAAAAAAAFAAoAAQAAAAAAAAAFAAsAAQAAAAAAAAAFAA0AAQAAAAAAAAAGAA0AAQAAAAAAAAAHAA0AAQAAAAAAAAAIAA0AAQAAAAAAAAAJAA0AAQAAAAAAAAAKAA0AAQAAAAAAAAALAA0AAQAAAAAAAAAMAA0AAQAAAAAAAAANAA0AAQAAAAAAAAAOAA0AAQAAAAAAAAAPAA0AAQAAAAAAAAAQAA0AAQAAAAAAAAARAA0AAQAAAAAAAAASAA0AAQAAAAAAAAATAA0AAQAAAAAAAAAUAA0AAQAAAAAAAAAVAA0AAQAAAAAAAAAWAA0AAQAAAAAAAAAXAA0AAQAAAAAAAAAYAA0AAQAAAAAAAAAZAA0AAQAAAAAAAAAaAA0AAQAAAAAAAAAGAAUAAQAAAAAAAAAZAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAGAAgAAQAAAAAAAAAGAAkAAQAAAAAAAAAGAAoAAQAAAAAAAAAGAAsAAQAAAAAAAAAZAAYAAQAAAAAAAAAZAAcAAQAAAAAAAAAZAAgAAQAAAAAAAAAZAAkAAQAAAAAAAAAZAAoAAQAAAAAAAAAZAAsAAQAAAAAAAAAPAA4AAQAAAAAAAAAPAA8AAQAAAAAAAAAPABAAAQAAAAAAAAAQAA4AAQAAAAAAAAAQAA8AAQAAAAAAAAAQABAAAQAAAAAAAAA=")
+
+[node name="Keeper" parent="Fense" instance=ExtResource("3_344tg")]
+position = Vector2(256, 256)
+
+[node name="Broom" parent="Fense" instance=ExtResource("4_1diu1")]
+position = Vector2(168, 240)
+
+[node name="WateringCan" parent="Fense" instance=ExtResource("5_j0jco")]
+position = Vector2(344, 240)
+
+[node name="Grave" parent="Fense" instance=ExtResource("6_gprjd")]
+position = Vector2(448, 64)
+
+[node name="Grave2" parent="Fense" instance=ExtResource("6_gprjd")]
+position = Vector2(64, 64)
+
+[node name="Grave3" parent="Fense" instance=ExtResource("6_gprjd")]
+position = Vector2(448, 224)
+
+[node name="Grave4" parent="Fense" instance=ExtResource("6_gprjd")]
+position = Vector2(64, 224)
+
+[node name="Fog" parent="Fense" instance=ExtResource("7_iml60")]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="Tree" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(256, 168)
+
+[node name="Tree2" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(232, 144)
+
+[node name="Tree3" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(256, 120)
+
+[node name="Tree4" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(240.00003, 96)
+rotation = 1.7519971
+
+[node name="Tree22" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(214.00002, 6.0000076)
+rotation = 1.7519971
+
+[node name="Tree23" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(202.00002, 26)
+rotation = 1.7519971
+
+[node name="Tree24" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(292, -5.0000153)
+rotation = 4.2936206
+
+[node name="Tree25" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(307.99997, 21.000008)
+rotation = 4.2936206
+
+[node name="Tree6" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(264, 56.000008)
+rotation = 1.7519971
+
+[node name="Tree7" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(240, 23.999996)
+rotation = 1.7519971
+
+[node name="Tree8" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(264, 8)
+rotation = 1.7519971
+
+[node name="Tree9" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(264, 8)
+rotation = 2.5196197
+
+[node name="Tree10" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(288, 32.000008)
+rotation = 2.8797934
+
+[node name="Tree11" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(240.00003, 72)
+rotation = 3.6651917
+
+[node name="Tree12" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(247.99998, 48.000008)
+rotation = 3.6651917
+
+[node name="Tree13" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(288, 71.99999)
+rotation = 4.4505897
+
+[node name="Tree14" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(280.00003, 120)
+rotation = 3.926991
+
+[node name="Tree15" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(264, 144)
+rotation = 4.4505897
+
+[node name="Tree16" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(283, 161.00002)
+rotation = 3.926991
+
+[node name="Tree17" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(311.99997, 52.999985)
+rotation = 3.926991
+
+[node name="Tree18" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(219.99997, 43.999985)
+rotation = 3.403392
+
+[node name="Tree19" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(217, 86)
+rotation = 3.403392
+
+[node name="Tree20" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(184.99998, 116)
+rotation = 3.403392
+
+[node name="Tree21" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(211.99998, 118)
+rotation = 5.074876
+
+[node name="Tree5" parent="." instance=ExtResource("7_2aftt")]
+position = Vector2(280.00003, 96)
+rotation = 1.7519971
+
+[connection signal="timeout" from="Timer" to="." method="trigger_event"]

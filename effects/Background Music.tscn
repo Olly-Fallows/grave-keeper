@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cq0hg5u4rnyn2"]
+
+[ext_resource type="AudioStream" uid="uid://cbes7uyxvprbg" path="res://assets/Graveyard Shift.mp3" id="1_8vv1t"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer"]
+process_mode = 3
+stream = ExtResource("1_8vv1t")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+parameters/looping = true
